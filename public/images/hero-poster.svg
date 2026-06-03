@@ -1,0 +1,14 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="900" fill="#0B0B0B"/>
+  <rect width="1600" height="900" fill="url(#paint0_radial_1_2)"/>
+  <path d="M1084 226C960.8 126 805.333 76 617.6 76C429.867 76 274.667 130.4 152 239.2V728H1084V226Z" fill="#141414" fill-opacity="0.95"/>
+  <rect x="276" y="164" width="848" height="477" rx="36" fill="#111111" stroke="#D4AF37" stroke-opacity="0.35"/>
+  <circle cx="800" cy="402" r="132" fill="#D4AF37" fill-opacity="0.12"/>
+  <path d="M761 334L902 402L761 470V334Z" fill="#D4AF37"/>
+  <defs>
+    <radialGradient id="paint0_radial_1_2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 140) rotate(90) scale(580 900)">
+      <stop stop-color="#D4AF37" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#0B0B0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

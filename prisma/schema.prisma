@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SELECTED
+  REJECTED
+}
+
+enum ProductionStage {
+  COMPLETED
+  UPCOMING
+  SELECTED
+}
+
+model User {
+  id          String             @id @default(cuid())
+  fullName    String
+  email       String             @unique
+  phone       String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  submissions ScriptSubmission[]
+}
+
+model Admin {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  reviewNotes  ReviewNote[]
+}
+
+model ScriptSubmission {
+  id               String             @id @default(cuid())
+  fullName         String
+  email            String
+  phone            String?
+  directorName     String
+  scriptTitle      String
+  genre            String
+  scriptDuration   String
+  synopsis         String             @db.Text
+  directorVision   String             @db.Text
+  pdfUrl           String
+  moodboardUrl     String?
+  status           SubmissionStatus   @default(SUBMITTED)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  userId           String?
+  user             User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reviewNotes      ReviewNote[]
+}
+
+model ReviewNote {
+  id            String           @id @default(cuid())
+  note          String           @db.Text
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  submissionId  String
+  adminId       String
+  submission    ScriptSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  admin         Admin            @relation(fields: [adminId], references: [id], onDelete: Cascade)
+}
+
+model Production {
+  id           String          @id @default(cuid())
+  title        String          @unique
+  category     String
+  stage        ProductionStage
+  year         String
+  runtime      String
+  logline      String          @db.Text
+  imageUrl     String
+  highlighted  Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
